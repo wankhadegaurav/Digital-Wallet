@@ -39,7 +39,7 @@ public class SpringConfiguration
         .csrf(csrf->csrf.disable())
         .authorizeHttpRequests(auth->auth
             .requestMatchers("/auth/**").permitAll()
-            .requestMatchers("/admin").hasRole("ADMIN")
+            .requestMatchers("/admin/**").hasRole("ADMIN")
             .requestMatchers("/wallet/**").hasAnyRole("USER","ADMIN")
             .anyRequest().authenticated()
         )
